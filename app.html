@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BudgetButler app: budget, net worth and forecast</title>
+  <meta name="description" content="Plan a monthly budget, total your net worth and project a balance forward.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@100..700,75..100&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="index.html">BudgetButler</a>
+    <nav aria-label="App sections">
+      <a href="#budget">Budget</a>
+      <a href="#net-worth">Net worth</a>
+      <a href="#forecast">Forecast</a>
+    </nav>
+  </header>
+
+  <main id="main" class="app">
+    <p class="intro">Your figures are saved in this browser only. Calculations run on the BudgetButler API.</p>
+
+    <section id="budget" class="tool" aria-labelledby="budget-title">
+      <h2 id="budget-title">Budget</h2>
+      <p class="tool-note">Enter what you plan to spend in each category, and what you have spent so far.</p>
+      <form id="budget-form" class="tool-form">
+        <label class="field">Monthly income
+          <input name="income" type="number" min="0" step="0.01" required>
+        </label>
+        <div id="budget-rows" class="rows"></div>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="budget-add">Add category</button>
+          <button type="submit" class="btn primary">Calculate budget</button>
+        </div>
+      </form>
+      <div id="budget-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="net-worth" class="tool" aria-labelledby="net-worth-title">
+      <h2 id="net-worth-title">Net worth</h2>
+      <p class="tool-note">List what you own and what you owe. Net worth is the total of assets minus liabilities.</p>
+      <form id="net-worth-form" class="tool-form">
+        <h3>Assets</h3>
+        <div id="asset-rows" class="rows"></div>
+        <button type="button" class="btn ghost" id="asset-add">Add asset</button>
+
+        <h3>Liabilities</h3>
+        <div id="liability-rows" class="rows"></div>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="liability-add">Add liability</button>
+          <button type="submit" class="btn primary">Calculate net worth</button>
+        </div>
+      </form>
+      <div id="net-worth-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="forecast" class="tool" aria-labelledby="forecast-title">
+      <h2 id="forecast-title">Forecast</h2>
+      <p class="tool-note">Projects a balance forward, assuming the same income, expenses and growth each month.</p>
+      <form id="forecast-form" class="tool-form grid-2">
+        <label class="field">Starting balance
+          <input name="starting_balance" type="number" step="0.01" required>
+        </label>
+        <label class="field">Months to project
+          <input name="months" type="number" min="1" max="360" step="1" required>
+        </label>
+        <label class="field">Monthly income
+          <input name="monthly_income" type="number" min="0" step="0.01" required>
+        </label>
+        <label class="field">Monthly expenses
+          <input name="monthly_expenses" type="number" min="0" step="0.01" required>
+        </label>
+        <label class="field">Monthly growth, in percent
+          <input name="growth_percent" type="number" min="-50" max="50" step="0.01" required>
+        </label>
+        <div class="form-actions wide">
+          <button type="submit" class="btn primary">Project balance</button>
+        </div>
+      </form>
+      <div id="forecast-result" class="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> BudgetButler</p>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
