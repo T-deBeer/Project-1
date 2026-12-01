@@ -1,12 +1,15 @@
 # Finwise website
 
-A simple static website for Finwise, ready to deploy on Netlify.
+A static website for Finwise, with a small API, ready to deploy on Netlify.
 
 ## Files
 
-- `index.html` — the page content and contact form
-- `styles.css` — styling, with light and dark themes
-- `netlify.toml` — Netlify settings (publishes the project root, no build step)
+- `index.html`: the page content and contact form
+- `styles.css`: layout and styling, with light and dark themes
+- `netlify.toml`: Netlify settings. It publishes the project root and routes `/api/*` to the functions.
+- `netlify/functions/`: the API endpoints
+- `netlify/lib/`: shared helpers and calculations
+- `tests/api.test.mjs`: API tests
 
 ## Run locally
 
@@ -18,25 +21,20 @@ npx serve .
 
 ## Deploy on Netlify
 
-1. In Netlify, choose **Add new site → Import an existing project** and select this repository.
-2. Leave the build command empty and the publish directory as `.` (already set in `netlify.toml`).
-3. Deploy. The contact form uses Netlify Forms (`data-netlify="true"`), so submissions appear under **Forms** in the Netlify dashboard once the site is live.
+1. In Netlify, choose **Add new site**, then **Import an existing project**, and select this repository.
+2. Leave the build command empty. Set the publish directory to `.` (already set in `netlify.toml`).
+3. Deploy. Contact form submissions appear under **Forms** in the Netlify dashboard.
 
-## Before launch
+## API
 
-- Confirm the copy in `index.html` with Finwise. It is based on public information about the product (budgeting, net worth tracking, forecasting, household organization, bank syncing and AI insights). Pricing is intentionally not listed.
-- Replace the contact-form placeholder wording if needed.
+The functions do calculations only. They store no data. Requests to `/api/*` are rewritten to `/.netlify/functions/*`.
 
-## API (Netlify Functions)
-
-The backend is a set of small, stateless functions. They perform calculations only and store nothing. Requests go to `/api/*`, which Netlify rewrites to `/.netlify/functions/*`.
-
-| Method | Path | Purpose |
+| Method | Path | What it does |
 | --- | --- | --- |
-| GET | `/api/health` | Health check |
-| POST | `/api/budget` | Summarize spending against budgets and flag overspend |
-| POST | `/api/net-worth` | Total assets, liabilities and net worth |
-| POST | `/api/forecast` | Project a balance month by month |
+| GET | `/api/health` | Returns status |
+| POST | `/api/budget` | Compares spending with each category's budget and flags overspend |
+| POST | `/api/net-worth` | Returns total assets, total liabilities and net worth |
+| POST | `/api/forecast` | Projects a balance month by month |
 
 Example:
 
@@ -46,6 +44,14 @@ curl -X POST https://YOUR-SITE.netlify.app/api/forecast \
   -d '{"starting_balance":1000,"monthly_income":2000,"monthly_expenses":2500,"months":3}'
 ```
 
-Run the tests with `npm test` (Node 18+, no dependencies).
+Run the tests with `npm test`. They need Node 18 or later and no dependencies.
 
-Bank syncing and user accounts are not implemented. They need a database and authentication, and bank data needs a licensed provider. Add those before storing real financial data.
+## Not yet built
+
+- Bank connections and user accounts. Bank data needs a licensed provider, and accounts need a database and authentication.
+- Storage. Don't send real financial data until these are in place.
+
+## Before launch
+
+- Confirm the copy in `index.html` with Finwise. It reflects public information about the product only.
+- The sample budget in the hero is illustrative. Replace or label it as needed.

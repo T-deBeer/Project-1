@@ -3,74 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finwise — Your personal finance companion</title>
-  <meta name="description" content="Finwise is a web-based personal finance app for budgeting, net worth tracking, forecasting and household money organization.">
+  <title>Finwise: budgets, net worth and forecasts</title>
+  <meta name="description" content="Finwise is a web app for budgeting, net worth tracking and forecasting, with an AI assistant that explains your numbers in plain language.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@100..700,75..100&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Finwise home">Finwise</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#top">Finwise</a>
     <nav aria-label="Main">
       <a href="#features">Features</a>
-      <a href="#how">How it works</a>
+      <a href="#steps">How it works</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Personal finance, made simple</p>
-      <h1>See where your money goes, and where it's going next.</h1>
-      <p class="lead">Finwise brings budgeting, net worth tracking and forecasting into one place, with an AI assistant that helps you make sense of it all.</p>
-      <div class="actions">
-        <a class="btn primary" href="#contact">Get in touch</a>
-        <a class="btn ghost" href="#features">See features</a>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Know where your money went. Decide where it goes next.</h1>
+        <p class="lead">Finwise combines budgeting, net worth tracking and forecasting in one web app. An AI assistant explains your numbers in plain language.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Send us a question</a>
+          <a class="btn ghost" href="#features">See the features</a>
+        </div>
       </div>
+
+      <figure class="ledger" aria-labelledby="ledger-caption">
+        <div class="ledger-head" aria-hidden="true">
+          <span>Category</span><span>Spent of budget</span>
+        </div>
+        <div class="ledger-row">
+          <span class="name">Groceries</span>
+          <span class="amount">$620 of $500</span>
+          <span class="bar over"><i style="--w: 100%"></i></span>
+        </div>
+        <div class="ledger-row">
+          <span class="name">Transport</span>
+          <span class="amount">$150 of $200</span>
+          <span class="bar"><i style="--w: 75%"></i></span>
+        </div>
+        <div class="ledger-row">
+          <span class="name">Dining out</span>
+          <span class="amount">$96 of $150</span>
+          <span class="bar"><i style="--w: 64%"></i></span>
+        </div>
+        <figcaption id="ledger-caption">Sample budget. Figures are for illustration only.</figcaption>
+      </figure>
     </section>
 
     <section id="features" class="features" aria-labelledby="features-title">
-      <h2 id="features-title">What you can do</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Budgeting</h3>
-          <p>Set spending plans and track them as you go, so there are no surprises at month end.</p>
-        </article>
-        <article class="card">
-          <h3>Net worth tracking</h3>
-          <p>Follow your assets and liabilities over time in a single view.</p>
-        </article>
-        <article class="card">
-          <h3>Forecasting</h3>
-          <p>Project future balances and test plans before you commit to them.</p>
-        </article>
-        <article class="card">
-          <h3>Household organization</h3>
-          <p>Share a clear picture of household money with the people who manage it with you.</p>
-        </article>
-        <article class="card">
-          <h3>Bank syncing</h3>
-          <p>Connect supported bank accounts to keep transactions up to date automatically.</p>
-        </article>
-        <article class="card">
-          <h3>AI insights</h3>
-          <p>Ask questions about your finances and get plain-language explanations of your numbers.</p>
-        </article>
-      </div>
+      <h2 id="features-title">What Finwise does</h2>
+      <ul class="rules">
+        <li>
+          <h3>Budgets</h3>
+          <p>Set a monthly limit for each category and see what is left as you spend.</p>
+        </li>
+        <li>
+          <h3>Net worth</h3>
+          <p>Track assets and debts together and watch the total change over time.</p>
+        </li>
+        <li>
+          <h3>Forecasts</h3>
+          <p>Project balances forward to test a plan before you commit to it.</p>
+        </li>
+        <li>
+          <h3>Households</h3>
+          <p>Give everyone who manages the money one shared view.</p>
+        </li>
+        <li>
+          <h3>Bank connections</h3>
+          <p>Link supported bank accounts so transactions update without manual entry.</p>
+        </li>
+        <li>
+          <h3>AI assistant</h3>
+          <p>Ask about your finances in plain language and get a direct answer.</p>
+        </li>
+      </ul>
     </section>
 
-    <section id="how" class="how" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
+    <section id="steps" class="steps-section" aria-labelledby="steps-title">
+      <h2 id="steps-title">From accounts to a plan</h2>
       <ol class="steps">
-        <li><span>1</span><div><h3>Connect</h3><p>Link your accounts or add them by hand.</p></div></li>
-        <li><span>2</span><div><h3>Plan</h3><p>Build a budget and a forecast based on what you actually spend.</p></div></li>
-        <li><span>3</span><div><h3>Review</h3><p>Check progress regularly and adjust with confidence.</p></div></li>
+        <li>
+          <h3>Connect your accounts</h3>
+          <p>Link a supported bank, or add accounts by hand.</p>
+        </li>
+        <li>
+          <h3>Set budgets from real spending</h3>
+          <p>Start from what you actually spent, then set each limit.</p>
+        </li>
+        <li>
+          <h3>Check progress and adjust</h3>
+          <p>Review the plan regularly and change it when your situation changes.</p>
+        </li>
       </ol>
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact us</h2>
-      <p>Questions about Finwise? Send us a note and we'll get back to you.</p>
-      <form class="contact-form" action="/" method="POST" data-netlify="true" name="contact">
+      <h2 id="contact-title">Get in touch</h2>
+      <p class="intro">Ask a question about the product, or tell us what would help you most.</p>
+      <form class="contact-form" method="POST" data-netlify="true" name="contact">
         <input type="hidden" name="form-name" value="contact">
         <label>Name <input type="text" name="name" required autocomplete="name"></label>
         <label>Email <input type="email" name="email" required autocomplete="email"></label>
@@ -81,7 +118,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Finwise. All rights reserved.</p>
+    <p>&copy; <span id="year"></span> Finwise</p>
   </footer>
 
   <script>
