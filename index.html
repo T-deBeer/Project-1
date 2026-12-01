@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finwise — Your personal finance companion</title>
+  <meta name="description" content="Finwise is a web-based personal finance app for budgeting, net worth tracking, forecasting and household money organization.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Finwise home">Finwise</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Personal finance, made simple</p>
+      <h1>See where your money goes, and where it's going next.</h1>
+      <p class="lead">Finwise brings budgeting, net worth tracking and forecasting into one place, with an AI assistant that helps you make sense of it all.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#features">See features</a>
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-title">
+      <h2 id="features-title">What you can do</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Budgeting</h3>
+          <p>Set spending plans and track them as you go, so there are no surprises at month end.</p>
+        </article>
+        <article class="card">
+          <h3>Net worth tracking</h3>
+          <p>Follow your assets and liabilities over time in a single view.</p>
+        </article>
+        <article class="card">
+          <h3>Forecasting</h3>
+          <p>Project future balances and test plans before you commit to them.</p>
+        </article>
+        <article class="card">
+          <h3>Household organization</h3>
+          <p>Share a clear picture of household money with the people who manage it with you.</p>
+        </article>
+        <article class="card">
+          <h3>Bank syncing</h3>
+          <p>Connect supported bank accounts to keep transactions up to date automatically.</p>
+        </article>
+        <article class="card">
+          <h3>AI insights</h3>
+          <p>Ask questions about your finances and get plain-language explanations of your numbers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><span>1</span><div><h3>Connect</h3><p>Link your accounts or add them by hand.</p></div></li>
+        <li><span>2</span><div><h3>Plan</h3><p>Build a budget and a forecast based on what you actually spend.</p></div></li>
+        <li><span>3</span><div><h3>Review</h3><p>Check progress regularly and adjust with confidence.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact us</h2>
+      <p>Questions about Finwise? Send us a note and we'll get back to you.</p>
+      <form class="contact-form" action="/" method="POST" data-netlify="true" name="contact">
+        <input type="hidden" name="form-name" value="contact">
+        <label>Name <input type="text" name="name" required autocomplete="name"></label>
+        <label>Email <input type="email" name="email" required autocomplete="email"></label>
+        <label>Message <textarea name="message" rows="4" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Finwise. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
