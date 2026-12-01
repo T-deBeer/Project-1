@@ -1,9 +1,9 @@
 {
-  "name": "finwise-website",
+  "name": "budgetbutler-website",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Finwise static website with Netlify Functions API",
+  "description": "BudgetButler static website with Netlify Functions API",
   "scripts": {
     "test": "node --test tests/api.test.mjs"
   },

@@ -1,6 +1,6 @@
-# Finwise website
+# BudgetButler website
 
-A static website for Finwise, with a small API, ready to deploy on Netlify.
+A static website for BudgetButler, with a small API, ready to deploy on Netlify.
 
 ## Files
 
@@ -53,5 +53,5 @@ Run the tests with `npm test`. They need Node 18 or later and no dependencies.
 
 ## Before launch
 
-- Confirm the copy in `index.html` with Finwise. It reflects public information about the product only.
+- Confirm the copy in `index.html` with the client. It reflects public information about the product only.
 - The sample budget in the hero is illustrative. Replace or label it as needed.
