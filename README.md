@@ -26,3 +26,26 @@ npx serve .
 
 - Confirm the copy in `index.html` with Finwise. It is based on public information about the product (budgeting, net worth tracking, forecasting, household organization, bank syncing and AI insights). Pricing is intentionally not listed.
 - Replace the contact-form placeholder wording if needed.
+
+## API (Netlify Functions)
+
+The backend is a set of small, stateless functions. They perform calculations only and store nothing. Requests go to `/api/*`, which Netlify rewrites to `/.netlify/functions/*`.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Health check |
+| POST | `/api/budget` | Summarize spending against budgets and flag overspend |
+| POST | `/api/net-worth` | Total assets, liabilities and net worth |
+| POST | `/api/forecast` | Project a balance month by month |
+
+Example:
+
+```bash
+curl -X POST https://YOUR-SITE.netlify.app/api/forecast \
+  -H 'content-type: application/json' \
+  -d '{"starting_balance":1000,"monthly_income":2000,"monthly_expenses":2500,"months":3}'
+```
+
+Run the tests with `npm test` (Node 18+, no dependencies).
+
+Bank syncing and user accounts are not implemented. They need a database and authentication, and bank data needs a licensed provider. Add those before storing real financial data.

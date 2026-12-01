@@ -1,7 +1,17 @@
 [build]
-  # Static site: no build step needed.
+  # Static site plus Netlify Functions. No build step needed.
   publish = "."
   command = ""
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Friendly API paths: /api/budget -> /.netlify/functions/budget
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
 
 [[headers]]
   for = "/*"
